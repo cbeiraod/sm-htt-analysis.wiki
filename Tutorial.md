@@ -1,5 +1,10 @@
 This is a quick tutorial to set up and get the code running.
 
+There are 3 main portions:
+* [Setting up the environment](#setting-up-the-environment) - to set up the working environment
+* [Usage](#usage) - for details on how to use the framework, after having set up the environment
+* [Workflow](#workflow) - for suggestions on how to work with this framework
+
 # Setting up the environment
 
 * Go to the base repository on github and create a fork so you can work unhindered

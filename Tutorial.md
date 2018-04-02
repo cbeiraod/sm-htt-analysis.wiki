@@ -26,3 +26,27 @@ This is a quick tutorial to set up and get the code running.
 * Initialise the submodules in the repository: ```git submodule init```
 * Actually set up the submodules: ```git submodule update```
 * Initialise the CMSSW environment: ```./utils/init_cmssw.sh```
+
+You should no longer need to run the code above unless you decide at a later date to add new remote repositories (run only the relevant code) or set up a new working directory.
+
+# Usage
+
+### Samples
+
+In order to find the sample ntuples, the framework uses environment variables. These are set up in the file _utils/setup_samples.sh_, if the nTuples ever change, change this file accordingly.
+
+* ARTUS_OUTPUTS - The directory where the input nTuples are located
+* ARTUS_FRIENDS_ET - The directory where the friend tree with the NN response for the et channel is located
+* ARTUS_FRIENDS_MT - The directory where the friend tree with the NN response for the mt channel is located
+* ARTUS_FRIENDS_TT - The directory where the friend tree with the NN response for the tt channel is located
+* KAPPA_DATABASE - A JSON file describing all the samples
+
+### Set-up
+
+Before running anything, the samples have to be split into the training and testing datasets. The splitting is done according to the event number. The details can be found in the associated script. The split datasets will be saved under the ml directory in subdirectories named after the respective channel.
+
+### Training
+
+### Application
+
+## Analysis

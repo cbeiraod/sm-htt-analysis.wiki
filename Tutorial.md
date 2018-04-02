@@ -45,6 +45,8 @@ In order to find the sample ntuples, the framework uses environment variables. T
 
 This framework uses a neural network to classify the events into categories. In order to train a neural network a training dataset and a testing dataset are needed. This framework performs the further optimisation of training two neural networks, the first with the datasets in the roles as described and the second one with the roles reversed. In this way, the full dataset will be available at the final analysis level.
 
+There is already a base training and application step provided (note the directories defined in the _utils/setup_samples.sh_ file). Consequently, if the objective is to only run the analysis, you can skip to the step named (#Analysis)
+
 The splitting into the two datasets is done according to the event number and must be done before any further processing can happen. Run the following script in order to perform the splitting:
 
 ```sh

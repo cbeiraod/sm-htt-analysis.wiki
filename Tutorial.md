@@ -116,7 +116,7 @@ We are working together with others, so it is important to keep up to date with 
 * After the pull request to merge the remote repository branch with yours, revert the local submodule to the one from before the merge: ```git reset HEAD shape-producer```
 * Resolve any other conflicts and commit: ```git commit```
 * Make a fork of the base repository of the shape-producer (https://github.com/cbeiraod/htt-shape-producer)
-* Make the local submodule point to your fork (edit the _.gitmodules_ file, but **do not commit it**)
+* Make the local submodule point to your fork (edit the _.gitmodules_ file and _.git/config_ file, but **do not commit them**)
 * Make sure the local submodule is indeed pointing to the correct place:
   * ```git submodule sync```
   * ```rm -Rf shape-producer```

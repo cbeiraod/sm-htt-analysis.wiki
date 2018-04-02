@@ -43,7 +43,7 @@ In order to find the sample ntuples, the framework uses environment variables. T
 
 ### Set-up
 
-This framework uses a neural network to classify the events into categories. In order to train a neural network a training and a validation datasets are needed. This framework perform the further optimisation of training two neural networks, the first with the datasets in the roles as described and the second one with the roles reversed. In this way, the full dataset will be available at the final analysis level.
+This framework uses a neural network to classify the events into categories. In order to train a neural network a training dataset and a testing dataset are needed. This framework performs the further optimisation of training two neural networks, the first with the datasets in the roles as described and the second one with the roles reversed. In this way, the full dataset will be available at the final analysis level.
 
 The splitting into the two datasets is done according to the event number and must be done before any further processing can happen. Run the following script in order to perform the splitting:
 
@@ -67,12 +67,26 @@ Where ```[CHANNEL]``` is which channel to process. Remember that there are 3 cha
 
 The training parameters are configured in a couple of places:
 * the code, which you can go and see in the above script;
-* the YAML configuration file which you can find at ml/[CHANNEL]_training_config.yaml
+* the YAML configuration file which you can find at _ml/[CHANNEL]_training_config.yaml_
 
 The code and YAML file are well commented. An important parameter in the YAML file, not well described is the model.name, which corresponds to the name of the neural network model in the code.
 
 ### Application
 
+In the application step, the previously trained neural network is applied to the input nTuples, producing the friend nTuples with the neural network response. The first step is to edit the configuration file, it is a YAML file and can be found at _ml/[CHANNEL]_keras_application_config.yaml_
+
+The most important option in the configuration file is the output directory. Make sure it is a place where you have write access to and that, in case you want to save a previous output, that it is not overwriting anything. If you change the output directory, make sure you change it in the sample setup script (_utils/setup_samples.sh_) too, or else the subsequent steps will use the old training and not the new one.
+
 ## Analysis
+
+The actual analysis portion, where the final result is calculated, consists of several steps. However, it is possible to run all steps with a single script:
+
+```sh
+./run_analysis.sh [CHANNELS]
+```
+
+Where ```[CHANNELS]``` is a list of which channels to process (separated by spaces). Remember that there are 3 channels at the moment: `tt`, `mt` and `et`. Note that this is the only script, of the ones described, where it is possible to pass more than one channel.
+
+The script will proceed to produce the shapes, place them into a datacard, use the datacard to produce several statistical inferences and produce the prefit and postfit plots. The plots are placed under the directory called _plots_, The significance of the result can be found in the _significance.log_ file and the signal strength in the _signal_strength.log_ file. Additional root files named _datacard_shapes*.root_ will have the shapes. The file _diff_nuisances.html_ will have the nuisance parameters and their prefit/postfit comparison.
 
 # Workflow

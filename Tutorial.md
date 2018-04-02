@@ -82,7 +82,15 @@ The code and YAML file are well commented. An important parameter in the YAML fi
 
 In the application step, the previously trained neural network is applied to the input nTuples, producing the friend nTuples with the neural network response. The first step is to edit the configuration file, it is a YAML file and can be found at _ml/[CHANNEL]_keras_application_config.yaml_
 
-The most important option in the configuration file is the output directory. Make sure it is a place where you have write access to and that, in case you want to save a previous output, that it is not overwriting anything. If you change the output directory, make sure you change it in the sample setup script (_utils/setup_samples.sh_) too, or else the subsequent steps will use the old training and not the new one.
+The most important option in the configuration file is the output directory. Make sure it is a place where you have write access to and that, in case you want to save a previous output, that it is not overwriting anything. If you change the output directory, make sure you change it in the sample setup script (_utils/setup_samples.sh_) too, or else the subsequent steps will use the old application of the training and not the new one.
+
+Once the configuration has been checked, you can run the actual application with the script:
+
+```sh
+./ml/run_application.sh [CHANNEL]
+```
+
+Where ```[CHANNEL]``` is which channel to process. Remember that there are 3 channels at the moment: `tt`, `mt` and `et`.
 
 ## Analysis
 
@@ -97,3 +105,43 @@ Where ```[CHANNELS]``` is a list of which channels to process (separated by spac
 The script will proceed to produce the shapes, place them into a datacard, use the datacard to produce several statistical inferences and produce the prefit and postfit plots. The plots are placed under the directory called _plots_, The significance of the result can be found in the _significance.log_ file and the signal strength in the _signal_strength.log_ file. Additional root files named _datacard_shapes*.root_ will have the shapes. The file _diff_nuisances.html_ will have the nuisance parameters and their prefit/postfit comparison.
 
 # Workflow
+
+The overall organisation of the code is that for each *.py file that does some actual work, that there is an associated *.sh file which is the one called to run the *.py file and sets up the environment as well as shows an example on how to run the script. All of the above examples follow this trend. As a result, for finding out more details of what the code is doing, the typical procedure should be to check the associated *.py file.
+
+**Do** commit frequently, but try to keep the repository in a working state. Like this if someone picks up in the middle, they will still be able to run things. Committing the changes will not automatically push them to the remote repository (this is not SVN), remember to push the commits every now and then to your remote repository: ```git push```
+
+**Do not** perform commits where the commit message is a timestamp. Git already automatically adds a timestamp with more precision than you would by hand. The commit messages are intended to give a description of what the commit is doing, or at least trying to do. Try running the command ```git log```, you will see a list of the commits, the associated messages and the automatic timestamps.
+
+We are working together with others, so it is important to keep up to date with the changes. This topic can be quite complex. In essence, it should only be needed to run the command ```git pull [name] [branch]```. Where `[name]` is the name you gave to the remote repository (see the optional section of [Setting up the environment](#setting-up-the-environment)) and `[branch]` is from which branch you want to pull from. This should cover most of the situations, the problem is when there are conflicts, which **will happen** since we have some customisations intended to be used only on the LIP infrastructure. For most conflicts, it is only a question of finding the affected file or files, solving the conflict by hand and then performing ```git add [file]``` for each of the affected files. At this point the conflict will be resolved and one can perform ```git commit```. However, there is one situation where the above workflow will not work. This repository is using submodules and if the conflict happens with a submodule, it will require more work to solve. If this does happen, it will only happen with the shape-producer submodule, since this is the only one that has customisations specific to the LIP infrastructure at the moment. In order to handle this situation, the following procedure is needed:
+* After the pull request to merge the remote repository branch with yours, revert the local submodule to the one from before the merge: ```git reset HEAD shape-producer```
+* Resolve any other conflicts and commit: ```git commit```
+* Make a fork of the base repository of the shape-producer (https://github.com/cbeiraod/htt-shape-producer)
+* Make the local submodule point to your fork (edit the _.gitmodules_ file, but **do not commit it**)
+* Make sure the local submodule is indeed pointing to the correct place:
+  * ```git submodule sync```
+  * ```rm -Rf shape-producer```
+  * ```git submodule update```
+  * ```cd shape-producer; git remote -v; cd -```
+* Go into the submodule (```cd shape-producer```), add the remote repository (e.g. https://github.com/KIT-CMS/shape-producer), perform a merge with this repository and resolve any conflicts
+* Push the changes to your remote repository and make a pull request against the base repository (https://github.com/cbeiraod/htt-shape-producer)
+* Return to the base project: ```cd -```
+* Commit the updated submodule: ```git commit shape-producer```
+* You should now be done with the merge
+
+Given all the possible difficulties above, if a change is not specific to LIP it is always preferable to put the change on the master branch and share it with others. This will lead to less maintenance problems down the line. If such a change is to be performed, the following workflow should be used:
+* Change to the master branch: ```git checkout master```
+* Make sure that the submodules are synchronised: ```git submodule sync```
+* Update the submodules: ```git submodule update```
+* Merge any outstanding changes: ```git pull [name] [branch]``` (There shouldn't be any conflicts, but if there are any, solve them and commit)
+* Make sure that the submodules are synchronised: ```git submodule sync```
+* Update the submodules: ```git submodule update```
+* Make the desired changes to the files
+* Commit the changes and push to your remote repository
+* Make a pull request from your remote repository to the common one (you might need to come back to the master branch and make some fixes in order for the pull request to be accepted. Remember to commit and push)
+* Return to the branch with the LIP customisations: ```git checkout LIP-Lisbon```
+* Make sure that the submodules are synchronised: ```git submodule sync```
+* Update the submodules: ```git submodule update```
+* Update the LIP branch to have the changes you just made to the master branch: ```git checkout . master```
+* You will likely have conflicts here, solve them and commit
+* Make sure that the submodules are synchronised: ```git submodule sync```
+* Update the submodules: ```git submodule update```

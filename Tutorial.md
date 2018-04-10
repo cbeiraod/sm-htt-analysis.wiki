@@ -74,13 +74,13 @@ Where ```[CHANNEL]``` is which channel to process. Remember that there are 3 cha
 
 The training parameters are configured in a couple of places:
 * the code, which you can go and see in the above script;
-* the YAML configuration file which you can find at _ml/[CHANNEL]_training_config.yaml_
+* the YAML configuration file which you can find at *ml/[CHANNEL]_training_config.yaml*
 
 The code and YAML file are well commented. An important parameter in the YAML file, not well described is the model.name, which corresponds to the name of the neural network model in the code.
 
 ### Application
 
-In the application step, the previously trained neural network is applied to the input nTuples, producing the friend nTuples with the neural network response. The first step is to edit the configuration file, it is a YAML file and can be found at _ml/[CHANNEL]_keras_application_config.yaml_
+In the application step, the previously trained neural network is applied to the input nTuples, producing the friend nTuples with the neural network response. The first step is to edit the configuration file, it is a YAML file and can be found at *ml/[CHANNEL]_keras_application_config.yaml*
 
 The most important option in the configuration file is the output directory. Make sure it is a place where you have write access to and that, in case you want to save a previous output, that it is not overwriting anything. If you change the output directory, make sure you change it in the sample setup script (_utils/setup_samples.sh_) too, or else the subsequent steps will use the old application of the training and not the new one.
 
